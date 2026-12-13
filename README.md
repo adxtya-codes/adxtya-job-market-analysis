@@ -2,7 +2,7 @@
 
 While looking for a junior data analyst role in India, I wanted to know where remote roles actually showed up and whether the listings gave me enough information to check my ₹4 LPA target. This dashboard is a way to test those questions on a published sample. It is not a job search engine or a live list of openings.
 
-[Dashboard source and charts](dashboard/) · [Query outputs (JSON)](dashboard/analysis.json) · [SQL queries](sql/)
+[Open the live dashboard](https://adxtya-job-market-analysis.vercel.app/) · [Dashboard source and charts](dashboard/) · [Query outputs (JSON)](dashboard/analysis.json) · [SQL queries](sql/)
 
 ## Product thinking
 
