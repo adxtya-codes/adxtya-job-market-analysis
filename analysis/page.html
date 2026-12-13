@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible snapshot of remote tech job postings in India, using a published TheirStack sample.">
+  <meta name="theme-color" content="#f5f0ea">
+  <title>Remote tech jobs in India | Aditya Singh</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#questions">Skip to analysis</a>
+  <header class="top"><div class="wrap topline"><span class="brand"><i></i> Posting Lens</span><a href="#method">Data &amp; method</a></div></header>
+  <main>
+    <section class="intro wrap" aria-labelledby="title">
+      <p class="eyebrow"><span class="chip">INDIA</span> DATA PORTFOLIO / ADITYA SINGH</p>
+      <h1 id="title">Remote tech<br>jobs in India<span>.</span></h1>
+      <p class="deck">Where did remote roles show up, and what did the postings say about seniority and pay?</p>
+      <p class="period">%%DATE_RANGE%% <span>·</span> TheirStack snapshot, not live listings</p>
+      <dl class="metrics">%%METRICS%%</dl>
+    </section>
+    <section class="analysis" aria-labelledby="questions"><div class="wrap">
+      <p class="eyebrow section-label">The sample, examined</p>
+      <h2 id="questions">Five questions about remote work</h2>
+      <nav aria-label="Jump to a question">%%NAV%%</nav>
+      <div class="grid">%%CARDS%%</div>
+    </div></section>
+    <section class="method wrap" id="method" aria-labelledby="method-title">
+      <p class="eyebrow section-label">Reproducibility</p><h2 id="method-title">Data &amp; method</h2>
+      <p>Source: <a href="%%SOURCE_PAGE%%">TheirStack, India Job Postings Dataset 2026</a>. The publisher licenses the compilation under <a href="%%LICENSE%%">CC BY 4.0</a>. This dashboard uses aggregate results only. It did not collect new postings.</p>
+      <p>Python and pandas validate and classify the pinned sample. SQLite computes the counts and percentages. The chart labels and findings are generated from those query results. <a href="analysis.json">View the query outputs as JSON</a>.</p>
+      <p><strong>How to read it:</strong> titles and publisher labels are imperfect. This sample is not representative of all Indian hiring, and salary is often missing or not comparable. No skills, live availability or national trends are inferred.</p>
+    </section>
+  </main>
+  <footer><div class="wrap footerline"><span>Posting Lens / Aditya Singh</span><a href="#title">Back to top ↑</a></div></footer>
+</body>
+</html>

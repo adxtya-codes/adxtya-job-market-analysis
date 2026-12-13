@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible snapshot of remote tech job postings in India, using a published TheirStack sample.">
+  <meta name="theme-color" content="#f5f0ea">
+  <title>Remote tech jobs in India | Aditya Singh</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#questions">Skip to analysis</a>
+  <header class="top"><div class="wrap topline"><span class="brand"><i></i> Posting Lens</span><a href="#method">Data &amp; method</a></div></header>
+  <main>
+    <section class="intro wrap" aria-labelledby="title">
+      <p class="eyebrow"><span class="chip">INDIA</span> DATA PORTFOLIO / ADITYA SINGH</p>
+      <h1 id="title">Remote tech<br>jobs in India<span>.</span></h1>
+      <p class="deck">Where did remote roles show up, and what did the postings say about seniority and pay?</p>
+      <p class="period">7 Nov 2026 to 7 Dec 2026 <span>·</span> TheirStack snapshot, not live listings</p>
+      <dl class="metrics"><div><dt>India postings in the sample</dt><dd>5,000</dd></div><div><dt>Title-matched tech postings</dt><dd>614</dd></div><div><dt>Remote-only tech postings</dt><dd>55</dd></div></dl>
+    </section>
+    <section class="analysis" aria-labelledby="questions"><div class="wrap">
+      <p class="eyebrow section-label">The sample, examined</p>
+      <h2 id="questions">Five questions about remote work</h2>
+      <nav aria-label="Jump to a question"><a href="#01_work_modes">Work arrangement</a><a href="#02_role_families">Role families</a><a href="#03_seniority">Seniority</a><a href="#04_analyst_titles">Analyst roles</a><a href="#05_pay_visibility">Pay visibility</a></nav>
+      <div class="grid"><article class="card card-1" id="01_work_modes">
+  <p class="eyebrow index">01 / Work arrangement</p><h3>How often were tech postings remote-only?</h3>
+  <p class="unit">Share of 614 title-matched tech postings</p><ul class="bars"><li><div class="bar-label"><span>On-site only</span><span class="value">72.0% <small>(442)</small></span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:72.0000%"></i></span></li><li><div class="bar-label"><span>Hybrid only</span><span class="value">15.6% <small>(96)</small></span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:15.6000%"></i></span></li><li><div class="bar-label"><span>Remote only</span><span class="value">9.0% <small>(55)</small></span></div><span class="track" aria-hidden="true"><i class="remote" style="--fill:9.0000%"></i></span></li><li><div class="bar-label"><span>Not stated</span><span class="value">3.1% <small>(19)</small></span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:3.1000%"></i></span></li><li><div class="bar-label"><span>Remote + hybrid</span><span class="value">0.3% <small>(2)</small></span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:0.3000%"></i></span></li></ul>
+  <p class="finding">Of 614 title-matched tech postings, 55 (9.0%) were marked remote-only and 442 (72.0%) on-site only. The 2 also marked hybrid and the 19 with no work mode stayed separate. This is the share in the sample, not the remote share of Indian tech hiring.</p>
+  <details><summary>Inspect the SQL</summary><pre><code>-- Work modes among title-matched tech postings. Keep unstated and mixed labels distinct.
+SELECT work_mode AS label, COUNT(*) AS n,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM jobs
+WHERE role_family &lt;&gt; &#x27;Unclassified&#x27;
+GROUP BY work_mode
+ORDER BY n DESC, label;</code></pre></details>
+</article>
+<article class="card card-2" id="02_role_families">
+  <p class="eyebrow index">02 / Role families</p><h3>Which tech roles appeared in the remote-only group?</h3>
+  <p class="unit">Postings · remote-only tech · n = 55</p><ul class="bars"><li><div class="bar-label"><span>Enterprise platforms</span><span class="value">17</span></div><span class="track" aria-hidden="true"><i class="remote" style="--fill:100.0000%"></i></span></li><li><div class="bar-label"><span>Cloud / IT / security</span><span class="value">15</span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:88.2353%"></i></span></li><li><div class="bar-label"><span>Software development</span><span class="value">13</span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:76.4706%"></i></span></li><li><div class="bar-label"><span>Data / AI</span><span class="value">9</span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:52.9412%"></i></span></li><li><div class="bar-label"><span>QA / test</span><span class="value">1</span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:5.8824%"></i></span></li></ul>
+  <p class="finding">Enterprise platforms led the title-based count (17 of 55), followed by cloud / it / security (15) and software development (13). Data / AI includes engineering, analyst and other titles, so its count is not an analyst-job count. The chart shows the mix of this group, not the probability of finding a remote job in each field.</p>
+  <details><summary>Inspect the SQL</summary><pre><code>-- Role mix within remote-only tech; numerator and denominator are title-based.
+SELECT role_family AS label, COUNT(*) AS n,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM jobs
+WHERE role_family &lt;&gt; &#x27;Unclassified&#x27; AND work_mode = &#x27;Remote only&#x27;
+GROUP BY role_family
+ORDER BY n DESC, label;</code></pre></details>
+</article>
+<article class="card card-3" id="03_seniority">
+  <p class="eyebrow index">03 / Seniority</p><h3>How did seniority differ by work mode?</h3>
+  <p class="unit">Share within mode · remote n = 55 · on-site n = 442</p><div class="pairs"><div class="paired-group"><div class="group-name">Junior</div><div class="paired-row"><span class="mode-name">Remote only</span><span class="track" aria-hidden="true"><i class="remote" style="--fill:0.0%"></i></span><span class="value">0.0% <small>(0)</small></span></div><div class="paired-row"><span class="mode-name">On-site only</span><span class="track" aria-hidden="true"><i class="site" style="--fill:2.5%"></i></span><span class="value">2.5% <small>(11)</small></span></div></div><div class="paired-group"><div class="group-name">Mid-level</div><div class="paired-row"><span class="mode-name">Remote only</span><span class="track" aria-hidden="true"><i class="remote" style="--fill:52.7%"></i></span><span class="value">52.7% <small>(29)</small></span></div><div class="paired-row"><span class="mode-name">On-site only</span><span class="track" aria-hidden="true"><i class="site" style="--fill:58.8%"></i></span><span class="value">58.8% <small>(260)</small></span></div></div><div class="paired-group"><div class="group-name">Senior</div><div class="paired-row"><span class="mode-name">Remote only</span><span class="track" aria-hidden="true"><i class="remote" style="--fill:43.6%"></i></span><span class="value">43.6% <small>(24)</small></span></div><div class="paired-row"><span class="mode-name">On-site only</span><span class="track" aria-hidden="true"><i class="site" style="--fill:34.8%"></i></span><span class="value">34.8% <small>(154)</small></span></div></div><div class="paired-group"><div class="group-name">Staff</div><div class="paired-row"><span class="mode-name">Remote only</span><span class="track" aria-hidden="true"><i class="remote" style="--fill:3.6%"></i></span><span class="value">3.6% <small>(2)</small></span></div><div class="paired-row"><span class="mode-name">On-site only</span><span class="track" aria-hidden="true"><i class="site" style="--fill:3.6%"></i></span><span class="value">3.6% <small>(16)</small></span></div></div><div class="paired-group"><div class="group-name">C-level</div><div class="paired-row"><span class="mode-name">Remote only</span><span class="track" aria-hidden="true"><i class="remote" style="--fill:0.0%"></i></span><span class="value">0.0% <small>(0)</small></span></div><div class="paired-row"><span class="mode-name">On-site only</span><span class="track" aria-hidden="true"><i class="site" style="--fill:0.2%"></i></span><span class="value">0.2% <small>(1)</small></span></div></div><div class="paired-group"><div class="group-name">Not stated / other</div><div class="paired-row"><span class="mode-name">Remote only</span><span class="track" aria-hidden="true"><i class="remote" style="--fill:0.0%"></i></span><span class="value">0.0% <small>(0)</small></span></div><div class="paired-row"><span class="mode-name">On-site only</span><span class="track" aria-hidden="true"><i class="site" style="--fill:0.0%"></i></span><span class="value">0.0% <small>(0)</small></span></div></div></div>
+  <p class="finding">Mid-level was the largest remote-only group (29 of 55, 52.7%). The publisher tagged 43.6% of remote-only tech postings Senior, compared with 34.8% on-site. No remote-only tech posting was tagged Junior, versus 11 on-site. These are publisher labels, not verified experience requirements.</p>
+  <details><summary>Inspect the SQL</summary><pre><code>-- Compare two cohorts on the same 100% scale, with explicit denominators.
+WITH cohorts AS (
+  SELECT work_mode AS cohort, seniority AS label, COUNT(*) AS n
+  FROM jobs
+  WHERE role_family &lt;&gt; &#x27;Unclassified&#x27; AND work_mode IN (&#x27;Remote only&#x27;,&#x27;On-site only&#x27;)
+  GROUP BY work_mode, seniority
+), levels(label, sort_key) AS (
+  VALUES (&#x27;Junior&#x27;,1), (&#x27;Mid-level&#x27;,2), (&#x27;Senior&#x27;,3), (&#x27;Staff&#x27;,4), (&#x27;C-level&#x27;,5), (&#x27;Not stated / other&#x27;,6)
+), modes(cohort) AS (VALUES (&#x27;Remote only&#x27;), (&#x27;On-site only&#x27;))
+SELECT modes.cohort, levels.label, COALESCE(cohorts.n,0) AS n,
+       SUM(COALESCE(cohorts.n,0)) OVER (PARTITION BY modes.cohort) AS total,
+       ROUND(100.0 * COALESCE(cohorts.n,0) /
+             NULLIF(SUM(COALESCE(cohorts.n,0)) OVER (PARTITION BY modes.cohort),0), 1) AS pct
+FROM modes CROSS JOIN levels
+LEFT JOIN cohorts ON cohorts.cohort = modes.cohort AND cohorts.label = levels.label
+ORDER BY levels.sort_key, modes.cohort DESC;</code></pre></details>
+</article>
+<article class="card card-4" id="04_analyst_titles">
+  <p class="eyebrow index">04 / Analyst roles</p><h3>What did the sample show for analyst titles?</h3>
+  <p class="unit">Title matches · all work modes · n = 13</p><ul class="bars"><li><div class="bar-label"><span>On-site only</span><span class="value">11 <small>(0 junior)</small></span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:100.0000%"></i></span></li><li><div class="bar-label"><span>Remote only</span><span class="value">2 <small>(0 junior)</small></span></div><span class="track" aria-hidden="true"><i class="remote" style="--fill:18.1818%"></i></span></li></ul>
+  <p class="finding">The narrow analyst-title filter found 13 postings, 2 marked remote-only. Neither remote-only result was tagged Junior. The sample is too small to rank analyst skills, estimate analyst pay, or conclude that junior remote analyst roles do not exist.</p>
+  <details><summary>Inspect the SQL</summary><pre><code>-- Intentionally narrow title family. Business Analyst alone is not a match.
+SELECT work_mode AS label, COUNT(*) AS n,
+       SUM(CASE WHEN seniority = &#x27;Junior&#x27; THEN 1 ELSE 0 END) AS junior_n
+FROM jobs
+WHERE analyst_title = 1
+GROUP BY work_mode
+ORDER BY n DESC, label;</code></pre></details>
+</article>
+<article class="card card-5" id="05_pay_visibility">
+  <p class="eyebrow index">05 / Pay visibility</p><h3>Could a ₹4 LPA minimum be verified from the data?</h3>
+  <p class="unit">Postings · remote-only tech · n = 55</p><ul class="bars"><li><div class="bar-label"><span>No usable annual INR minimum</span><span class="value">45</span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:100.0000%"></i></span></li><li><div class="bar-label"><span>At or above target</span><span class="value">9</span></div><span class="track" aria-hidden="true"><i class="remote" style="--fill:20.0000%"></i></span></li><li><div class="bar-label"><span>Below target</span><span class="value">1</span></div><span class="track" aria-hidden="true"><i class="site" style="--fill:2.2222%"></i></span></li></ul>
+  <p class="finding">45 of 55 remote-only tech postings (81.8%) did not have a usable annual INR minimum. Of the 10 that did, 9 met the ₹4 lakh minimum and 1 fell below it. This is a coverage check across tech roles, not a pay estimate for junior analysts; a stated minimum is not a guaranteed offer or CTC.</p>
+  <details><summary>Inspect the SQL</summary><pre><code>-- Threshold uses a reported annual INR minimum, not annualised USD or a midpoint.
+WITH scored AS (
+  SELECT CASE WHEN usable_floor = 0 THEN &#x27;No usable annual INR minimum&#x27;
+              WHEN min_salary &gt;= :floor_inr THEN &#x27;At or above target&#x27;
+              ELSE &#x27;Below target&#x27; END AS label
+  FROM jobs
+  WHERE role_family &lt;&gt; &#x27;Unclassified&#x27; AND work_mode = &#x27;Remote only&#x27;
+)
+SELECT label, COUNT(*) AS n,
+       ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM scored
+GROUP BY label
+ORDER BY n DESC, label;</code></pre></details>
+</article></div>
+    </div></section>
+    <section class="method wrap" id="method" aria-labelledby="method-title">
+      <p class="eyebrow section-label">Reproducibility</p><h2 id="method-title">Data &amp; method</h2>
+      <p>Source: <a href="https://huggingface.co/datasets/theirstack/india-job-postings-dataset">TheirStack, India Job Postings Dataset 2026</a>. The publisher licenses the compilation under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This dashboard uses aggregate results only. It did not collect new postings.</p>
+      <p>Python and pandas validate and classify the pinned sample. SQLite computes the counts and percentages. The chart labels and findings are generated from those query results. <a href="analysis.json">View the query outputs as JSON</a>.</p>
+      <p><strong>How to read it:</strong> titles and publisher labels are imperfect. This sample is not representative of all Indian hiring, and salary is often missing or not comparable. No skills, live availability or national trends are inferred.</p>
+    </section>
+  </main>
+  <footer><div class="wrap footerline"><span>Posting Lens / Aditya Singh</span><a href="#title">Back to top ↑</a></div></footer>
+</body>
+</html>

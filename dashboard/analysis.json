@@ -1,0 +1,186 @@
+{
+  "source": "https://huggingface.co/datasets/theirstack/india-job-postings-dataset",
+  "dataset_revision": "38f61734728b6c5d3e6b2ccc28c97322ed5dce2a",
+  "salary_threshold_inr": 400000,
+  "sql_output": {
+    "00_snapshot": [
+      {
+        "india_n": 5000,
+        "tech_n": 614,
+        "remote_tech_n": 55,
+        "junior_remote_analyst_n": 0,
+        "first_day": "2026-11-07",
+        "last_day": "2026-12-07"
+      }
+    ],
+    "01_work_modes": [
+      {
+        "label": "On-site only",
+        "n": 442,
+        "pct": 72.0
+      },
+      {
+        "label": "Hybrid only",
+        "n": 96,
+        "pct": 15.6
+      },
+      {
+        "label": "Remote only",
+        "n": 55,
+        "pct": 9.0
+      },
+      {
+        "label": "Not stated",
+        "n": 19,
+        "pct": 3.1
+      },
+      {
+        "label": "Remote + hybrid",
+        "n": 2,
+        "pct": 0.3
+      }
+    ],
+    "02_role_families": [
+      {
+        "label": "Enterprise platforms",
+        "n": 17,
+        "pct": 30.9
+      },
+      {
+        "label": "Cloud / IT / security",
+        "n": 15,
+        "pct": 27.3
+      },
+      {
+        "label": "Software development",
+        "n": 13,
+        "pct": 23.6
+      },
+      {
+        "label": "Data / AI",
+        "n": 9,
+        "pct": 16.4
+      },
+      {
+        "label": "QA / test",
+        "n": 1,
+        "pct": 1.8
+      }
+    ],
+    "03_seniority": [
+      {
+        "cohort": "Remote only",
+        "label": "Junior",
+        "n": 0,
+        "total": 55,
+        "pct": 0.0
+      },
+      {
+        "cohort": "On-site only",
+        "label": "Junior",
+        "n": 11,
+        "total": 442,
+        "pct": 2.5
+      },
+      {
+        "cohort": "Remote only",
+        "label": "Mid-level",
+        "n": 29,
+        "total": 55,
+        "pct": 52.7
+      },
+      {
+        "cohort": "On-site only",
+        "label": "Mid-level",
+        "n": 260,
+        "total": 442,
+        "pct": 58.8
+      },
+      {
+        "cohort": "Remote only",
+        "label": "Senior",
+        "n": 24,
+        "total": 55,
+        "pct": 43.6
+      },
+      {
+        "cohort": "On-site only",
+        "label": "Senior",
+        "n": 154,
+        "total": 442,
+        "pct": 34.8
+      },
+      {
+        "cohort": "Remote only",
+        "label": "Staff",
+        "n": 2,
+        "total": 55,
+        "pct": 3.6
+      },
+      {
+        "cohort": "On-site only",
+        "label": "Staff",
+        "n": 16,
+        "total": 442,
+        "pct": 3.6
+      },
+      {
+        "cohort": "Remote only",
+        "label": "C-level",
+        "n": 0,
+        "total": 55,
+        "pct": 0.0
+      },
+      {
+        "cohort": "On-site only",
+        "label": "C-level",
+        "n": 1,
+        "total": 442,
+        "pct": 0.2
+      },
+      {
+        "cohort": "Remote only",
+        "label": "Not stated / other",
+        "n": 0,
+        "total": 55,
+        "pct": 0.0
+      },
+      {
+        "cohort": "On-site only",
+        "label": "Not stated / other",
+        "n": 0,
+        "total": 442,
+        "pct": 0.0
+      }
+    ],
+    "04_analyst_titles": [
+      {
+        "label": "On-site only",
+        "n": 11,
+        "junior_n": 0
+      },
+      {
+        "label": "Remote only",
+        "n": 2,
+        "junior_n": 0
+      }
+    ],
+    "05_pay_visibility": [
+      {
+        "label": "No usable annual INR minimum",
+        "n": 45,
+        "pct": 81.8
+      },
+      {
+        "label": "At or above target",
+        "n": 9,
+        "pct": 16.4
+      },
+      {
+        "label": "Below target",
+        "n": 1,
+        "pct": 1.8
+      }
+    ]
+  }
+}
