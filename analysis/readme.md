@@ -4,6 +4,16 @@ While looking for a junior data analyst role in India, I wanted to know where re
 
 %%LIVE%%[Dashboard source and charts](dashboard/) · [Query outputs (JSON)](dashboard/analysis.json) · [SQL queries](sql/)
 
+## Product thinking
+
+Before spending time on applications, I wanted to know whether explicitly remote tech postings included the kind of junior analyst role I was looking for. The point was to make a better search decision, not to build another list of jobs.
+
+I counted work modes first, then looked at tech role titles and seniority. I checked how often the data gave an annual INR minimum that I could compare with my ₹4 LPA target. Keeping missing labels visible made the limits of each answer easier to see.
+
+I left out skill rankings, salary estimates for junior analysts, and national hiring trends. The sample has no job descriptions and too few remote analyst matches to support those claims.
+
+I'd test whether I missed relevant roles by hand-checking a random set of matched and unmatched titles. If I found many missed analyst titles, inconsistent remote labels, or very different counts in a comparable snapshot, I'd revisit the rules and narrow what I claim.
+
 ## Data
 
 **TheirStack (2026), India Job Postings Dataset 2026.** [Published dataset](%%SOURCE_PAGE%%) · [CC BY 4.0](%%LICENSE%%) on TheirStack's selection and compilation. TheirStack says the original postings' text belongs to the employers. This repository includes derived aggregate counts, not the raw file or individual listings. It downloads an existing published Parquet file; it does not scrape LinkedIn, Naukri or any other job board. The publisher explicitly excludes LinkedIn and Indeed postings from this sample. The release does not provide per-row source URLs.
